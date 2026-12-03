@@ -1,0 +1,51 @@
+---
+layout: portfolio
+---
+<section class="hero" aria-labelledby="name">
+  <div class="intro">
+    <p class="eyebrow">Data science portfolio</p>
+    <h1 id="name">Yubo Zhou<span>.</span></h1>
+    <p class="lead">I study how disease moves through populations and how data can guide decisions about health and conservation.</p>
+    <a class="button" href="#projects">Explore projects</a>
+  </div>
+  <aside class="profile" aria-label="Academic profile">
+    {% assign portrait = site.static_files | where: "path", "/assets/yubo-zhou.jpg" | first %}
+    {% unless portrait %}{% assign portrait = site.static_files | where: "name", "photo.jpg" | first %}{% endunless %}
+    {% unless portrait %}{% assign portrait = site.static_files | where: "name", "0123b83185d5c5f81f8cd8543bc0aaf6.jpg" | first %}{% endunless %}
+    {% if portrait %}<img class="portrait" src="{{ portrait.path | relative_url | escape }}" alt="Yubo Zhou holding a piece of ice at a glacial lake" width="1282" height="1676">{% endif %}
+    <div class="profile-info">
+      <p class="profile-title">University of Arizona</p>
+      <dl><div><dt>Major</dt><dd>Data Science</dd></div><div><dt>GPA</dt><dd>3.87 / 4.00</dd></div></dl>
+    </div>
+  </aside>
+</section>
+
+<section id="projects" class="projects" aria-labelledby="project-heading">
+  <h2 id="project-heading">Selected projects</h2>
+  <div class="project-grid">
+    <article>
+      <p class="eyebrow">Epidemiology</p>
+      <h3><a href="https://github.com/nobody5558883/bovine-tuberculosis-model-fitting">Bovine tuberculosis in white-tailed deer</a></h3>
+      <p>How well does an age- and sex-structured model describe disease persistence in Michigan deer? My role in this ongoing study focuses on fitting the model to surveillance data.</p>
+      <a class="project-link" aria-label="Read the deer project overview on GitHub" href="https://github.com/nobody5558883/bovine-tuberculosis-model-fitting">Project overview</a>
+    </article>
+    <article>
+      <p class="eyebrow">Biostatistics</p>
+      <h3><a href="https://github.com/nobody5558883/nipt-timing-and-abnormality-detection">Timing and uncertainty in prenatal screening</a></h3>
+      <p>This study examines how gestational age and maternal BMI relate to fetal DNA measurements, then evaluates testing windows and models for detecting chromosomal abnormalities.</p>
+      <a class="project-link" aria-label="Explore the prenatal screening analysis on GitHub" href="https://github.com/nobody5558883/nipt-timing-and-abnormality-detection">Explore the analysis</a>
+    </article>
+    <article>
+      <p class="eyebrow">Conservation</p>
+      <h3><a href="https://github.com/nobody5558883/green-sea-turtle-illegal-trade-modeling">Protecting green sea turtles from illegal trade</a></h3>
+      <p>Our team combined movement simulations, forecasting, and patrol-route optimization to study how conservation teams could allocate limited resources. The work was published in 2024.</p>
+      <a class="project-link" aria-label="Explore the green sea turtle project on GitHub" href="https://github.com/nobody5558883/green-sea-turtle-illegal-trade-modeling">Explore the project</a>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-heading">
+  <div><h2 id="about-heading">About me</h2><a class="email" href="mailto:zhouyubo@arizona.edu">zhouyubo@arizona.edu</a></div>
+  <div class="bio"><p>I’m a Data Science major at the University of Arizona. I use Python, R, and SQL to investigate questions in biostatistics, epidemiology, and public health.</p>
+  <p>During a palliative care internship, I helped design surveys and analyzed patients’ physical, psychological, social, and family needs. I hope to build on that experience through graduate study in population health.</p></div>
+</section>
