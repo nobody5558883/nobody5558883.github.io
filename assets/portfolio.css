@@ -96,7 +96,7 @@ h1 em { color: #d6f2df; }
 .education { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 1.2rem clamp(2rem, 7vw, 7rem); margin: 0; padding-block: 1.3rem 1.6rem; border-top: 1px solid #66838085; }
 dt { color: #afc8c3; font-size: .765rem; }
 dd { margin: .4rem 0 0; font-size: 1.05rem; color: #f4f5ea; }
-.projects, .about { padding-block: clamp(2.8rem, 4.4vw, 4.7rem); scroll-margin-top: 1rem; }
+.projects, .skills, .about { padding-block: clamp(2.8rem, 4.4vw, 4.7rem); scroll-margin-top: 1rem; }
 h2 { font-size: clamp(3rem, 4.6vw, 4.7rem); line-height: 1.02; letter-spacing: -.024em; margin: 0; }
 h2 em { color: #426b60; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(1.2rem, 2.6vw, 2.6rem); margin-top: 1.8rem; }
@@ -108,7 +108,13 @@ h3 { margin: 0; font-size: clamp(1.9rem, 2.65vw, 2.85rem); line-height: 1.06; le
 article > p:not(.eyebrow), .bio p { line-height: 1.64; color: var(--muted); }
 article > p:not(.eyebrow) { margin: .8rem 0 1.2rem; }
 .project-link { margin-top: auto; font-weight: 600; color: #285b51; }
-.about { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2rem; border-top: 1px solid var(--rule); }
+.skills, .about { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2rem; border-top: 1px solid var(--rule); }
+.skill-list { margin: 0; }
+.skill-list > div { padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+.skill-list > div:first-child { padding-top: 0; }
+.skill-list > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.skill-list dt { color: #37605a; font-size: .875rem; }
+.skill-list dd { max-width: 42rem; color: var(--ink); font-size: 1rem; line-height: 1.6; }
 .email { display: inline-block; color: #285b51; margin-top: 1rem; }
 .bio p { margin: 0 0 .8rem; max-width: 42rem; }
 footer { padding-block: 1.4rem; border-top: 1px solid var(--rule); font-size: .9rem; }
@@ -133,11 +139,12 @@ footer { padding-block: 1.4rem; border-top: 1px solid var(--rule); font-size: .9
                 linear-gradient(to bottom, transparent, black 19%, black 75%, transparent);
   }
   .education { gap: 1rem 2.1rem; }
-  .project-grid, .about { grid-template-columns: 1fr; gap: 2rem; }
+  .project-grid, .skills, .about { grid-template-columns: 1fr; gap: 2rem; }
   .project-grid { max-width: 39rem; }
-  .about { gap: 1.5rem; }
+  .skills, .about { gap: 1.5rem; }
 }
 @media (max-width: 26rem) {
+  .nav-inner { flex-wrap: wrap; gap: .25rem .75rem; padding-block: .5rem; }
   .brand { gap: .45rem; }
   nav { gap: .7rem; }
   nav a { font-size: .875rem; }
