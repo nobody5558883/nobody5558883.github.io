@@ -80,9 +80,9 @@ dd { margin: .4rem 0 0; font-size: 1.05rem; color: #f4f5ea; }
 h2 { font-size: clamp(3rem, 4.6vw, 4.7rem); line-height: 1.02; letter-spacing: -.024em; margin: 0; }
 h2 em { color: #426b60; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(1.2rem, 2.6vw, 2.6rem); margin-top: 1.8rem; }
-article { display: flex; align-items: start; flex-direction: column; }
+article { min-width: 0; display: flex; align-items: start; flex-direction: column; }
 .plate { width: 100%; overflow: hidden; background: #dde7df; border-radius: .2rem; }
-.plate img { display: block; width: 100%; height: auto; }
+.plate img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; }
 article .eyebrow { margin: 1.2rem 0 .5rem; }
 h3 { margin: 0; font-size: clamp(1.9rem, 2.65vw, 2.85rem); line-height: 1.06; letter-spacing: -.014em; text-wrap: balance; }
 article > p:not(.eyebrow), .bio p { line-height: 1.64; color: var(--muted); }
@@ -119,8 +119,8 @@ footer { padding-block: 1.4rem; border-top: 1px solid var(--rule); font-size: .9
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .terrain { transform: translate(var(--offset-x, 0), var(--offset-y, 0)); transition: transform .55s ease-out; }
-  .plate img { transition: transform .5s ease; }
-  article:hover .plate img, article:focus-within .plate img { transform: scale(1.045); }
+  .plate { transition: transform .3s ease; }
+  article:hover .plate, article:focus-within .plate { transform: translateY(-2px); }
   .button { transition: background-color .2s, transform .2s; }
   .button:hover { transform: translateY(-2px); }
 }
