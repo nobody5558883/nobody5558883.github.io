@@ -72,7 +72,27 @@ h1 em { color: #d6f2df; }
   background: url("terrain.webp") center/contain no-repeat;
   pointer-events: none;
 }
-.portrait { position: absolute; right: 2%; top: 50%; transform: translateY(-50%) rotate(2deg); width: min(52%, 14rem); height: auto; max-height: 87%; aspect-ratio: 4/5; object-fit: cover; border: .28rem solid #d6e7de; box-shadow: 0 .8rem 2rem #071b2770; }
+.visual:has(.portrait) {
+  --gutter: calc((100vw - min(84rem, 88vw)) / 2);
+  min-height: clamp(25rem, 36vw, 33rem);
+}
+.visual:has(.portrait) .terrain {
+  inset: 18% 44% 0 -30%;
+  opacity: .35;
+}
+.portrait {
+  position: absolute;
+  top: 0;
+  left: -16%;
+  width: calc(116% + var(--gutter));
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+  mask-image: linear-gradient(to right, transparent, #0006 17%, black 39%),
+              linear-gradient(to bottom, transparent, black 17%, black 78%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
 .education { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 1.2rem clamp(2rem, 7vw, 7rem); margin: 0; padding-block: 1.3rem 1.6rem; border-top: 1px solid #66838085; }
 dt { color: #afc8c3; font-size: .765rem; }
 dd { margin: .4rem 0 0; font-size: 1.05rem; color: #f4f5ea; }
@@ -98,6 +118,20 @@ footer { padding-block: 1.4rem; border-top: 1px solid var(--rule); font-size: .9
   .intro { padding: 2.9rem 0 0; }
   .visual { height: clamp(10rem, 37vw, 17rem); }
   .terrain { inset: -14% -7% -6% 3%; background-position: right center; }
+  .visual:has(.portrait) {
+    --gutter: 5.5vw;
+    min-height: 0;
+    height: clamp(18rem, 66vw, 26rem);
+    margin-top: .8rem;
+  }
+  .visual:has(.portrait) .terrain { inset: 0 56% 0 -12%; opacity: .25; }
+  .portrait {
+    left: calc(-1 * var(--gutter));
+    width: calc(100% + 2 * var(--gutter));
+    object-position: 50% 49%;
+    mask-image: linear-gradient(to right, #0006, black 25%, black 83%, #0009),
+                linear-gradient(to bottom, transparent, black 19%, black 75%, transparent);
+  }
   .education { gap: 1rem 2.1rem; }
   .project-grid, .about { grid-template-columns: 1fr; gap: 2rem; }
   .project-grid { max-width: 39rem; }
